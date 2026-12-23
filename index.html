@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Jogo do Impostor</title>
+<meta name="claude:search" content="Jogo do Impostor: jogo de festa de palavras e blefe em português, para 4 a 15 pessoas. Os civis recebem uma palavra secreta, o impostor recebe só uma dica, e o grupo discute e vota. Personagens 3D animados num palco de teatro vermelho, passando um celular ou com cada um no seu. Parecido com Undercover e Spyfall.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#7a1526">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{color-scheme:light;--pele:#f9b89e;--creme:#fff4e8;--tinta:#2b0f16;--vinho:#7a1526;--noite:#3c0b17;--ouro:#ffd23f;--verm:#e8483f;--verde:#14807d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}body{background:var(--pele);color:var(--tinta);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.t{font-family:"Lilita One","Arial Rounded MT Bold",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(40px,12vw,72px)}h2{font-size:clamp(29px,7.5vw,40px)}h3{font-size:21px}p{margin:0}
+#app{min-height:100%;display:flex;flex-direction:column}
+.tela{flex:1;display:flex;flex-direction:column;gap:16px;width:100%;max-width:720px;margin:auto;padding:14px 16px 26px;animation:entra .35s cubic-bezier(.2,1.3,.5,1)}
+@keyframes entra{from{transform:translateY(22px);opacity:0}}
+.topo{display:flex;align-items:center;gap:10px;min-height:44px}.topo h2{flex:1;font-size:26px}
+button{font:900 17px/1.15 Nunito,system-ui,sans-serif;color:var(--tinta);border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.carta:focus-visible{outline:4px solid var(--verde);outline-offset:3px}
+.b{min-height:56px;padding:12px 20px;border-radius:18px;background:var(--ouro);box-shadow:0 5px 0 #c9921a;transition:transform .08s,box-shadow .08s;width:100%}.b:active{transform:translateY(4px);box-shadow:0 1px 0 #c9921a}
+.b.v{background:var(--verm);color:#fff;box-shadow:0 5px 0 #a3271f}.b.v:active{box-shadow:0 1px 0 #a3271f}.b.c{background:var(--creme);box-shadow:0 5px 0 #d99a80}.b.c:active{box-shadow:0 1px 0 #d99a80}
+.b:disabled{opacity:.45;cursor:default}.b small{display:block;font-weight:800;font-size:14px;margin-top:3px}
+.i{width:44px;height:44px;border-radius:14px;background:var(--creme);display:grid;place-items:center;flex:none}.i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.fim{margin-top:auto;display:grid;gap:13px;padding-top:8px}
+.cx{background:var(--creme);border-radius:24px;padding:18px;display:grid;gap:12px}.fraco{color:#6e3a3a}.cen{text-align:center}
+canvas{display:block}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
+.pj{background:var(--creme);border-radius:20px;padding:0 6px 9px;text-align:center;position:relative;display:block;width:100%;overflow:hidden}.pj canvas{width:100%;aspect-ratio:1/1.08;background:#ffd9c6;margin:0 -6px 7px;width:calc(100% + 12px)}
+.pj b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900;font-size:15px}.pj small{font-size:13px;color:#6e3a3a;font-weight:800}
+.pj.sel{background:var(--ouro);box-shadow:0 0 0 4px var(--verm)}.pj.off{opacity:.5}.pj .x{position:absolute;top:5px;right:5px;width:32px;height:32px;border-radius:50%;background:var(--tinta);color:#fff;font-size:17px;padding:0}.pj .ok{position:absolute;top:7px;left:7px;background:var(--verde);color:#fff;border-radius:99px;font-size:13px;font-weight:900;padding:1px 9px}
+.mais{border:3px dashed #b5604a;background:none;border-radius:20px;min-height:130px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{min-height:44px;padding:8px 15px;border-radius:99px;background:#ffdcca;font-size:16px}.chip.s{background:var(--verde);color:#fff}
+.seg{display:flex;gap:7px;flex-wrap:wrap}.seg .chip{flex:1;white-space:nowrap;padding:8px 10px}
+input,textarea{font:800 18px/1.3 Nunito,sans-serif;color:var(--tinta);background:#fff;border:3px solid #e9b39c;border-radius:15px;padding:12px 14px;width:100%}textarea{min-height:130px;font-size:16px}label{display:grid;gap:6px;font-weight:900}
+.pontos{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}.pt{width:44px;height:44px;border-radius:50%;border:4px solid #fff}.pt.s{box-shadow:0 0 0 4px var(--tinta)}.pt:disabled{opacity:.25}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}.avs button{padding:0;border-radius:16px;background:#ffd9c6;overflow:hidden}.avs button.s{box-shadow:0 0 0 4px var(--verm)}.avs canvas{width:100%;aspect-ratio:1}
+#av{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:16px;padding:12px 18px;font-weight:800;z-index:20;width:max-content;max-width:90vw;text-align:center}#av:empty{display:none}
+#modal{position:fixed;inset:0;background:#2b0f16cc;display:grid;place-items:center;padding:16px;z-index:15;overflow:auto}#modal:empty{display:none}#modal .cx{max-width:560px;width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* palco */
+.palco{position:relative;flex:1;min-height:100dvh;background:var(--noite);color:var(--creme);display:flex;flex-direction:column;overflow:hidden}.palco>canvas{position:absolute;inset:0;width:100%;height:100%}
+.palco .sobre{position:relative;z-index:2;width:100%;max-width:720px;margin:0 auto;padding:16px}.palco .baixo{margin-top:auto;padding:70px 16px 24px;display:grid;gap:12px;max-width:none;background:linear-gradient(#3c0b1700,#3c0b17f2 45%)}.baixo>*{width:100%;max-width:688px;margin-inline:auto}
+.final>canvas{position:relative;flex:1 1 0;height:0;min-height:max(310px,46dvh)}.final>.sobre:not(.baixo){position:absolute;left:0;right:0;top:0}.final>.baixo{padding-top:10px;background:var(--noite)}.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}.final .ordem .pj{width:86px}.final .ordem canvas{aspect-ratio:1/.8}
+.sombra{text-shadow:0 3px 0 #3c0b17,0 0 18px #3c0b17}
+.foco{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--fx,50%) var(--fy,55%),#0000 0 20vmin,#1c040be8 44vmin);transition:opacity .4s}
+.bate{animation:bate .55s cubic-bezier(.2,1.6,.4,1)}@keyframes bate{from{transform:scale(2.4);opacity:0}}
+.home{min-height:100%;height:100dvh}.home h1{text-align:center;color:var(--ouro);margin-top:2px}.home .topo{position:absolute;right:16px;top:12px;z-index:3}
+/* carta */
+.carta{height:min(56vh,390px);max-width:310px;width:100%;margin:auto;perspective:1100px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer}.carta>div{height:100%;position:relative;transform-style:preserve-3d;transition:transform .38s}.carta.on>div{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-content:center;gap:14px;text-align:center;padding:22px;border:9px solid var(--creme)}.frente{background:repeating-linear-gradient(45deg,#8f1c2d 0 18px,#7a1526 18px 36px);color:var(--creme)}.verso{background:var(--ouro);transform:rotateY(180deg)}.verso .t{font-size:33px;min-height:105px;display:grid;place-items:center}.verso p{min-height:48px}
+.tempo{font:400 46px/1 "Lilita One",sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.vez{display:grid;justify-items:center;gap:6px}.vez canvas{width:min(78vw,330px);aspect-ratio:1/1.12}
+.ordem{display:flex;gap:8px;overflow-x:auto;padding:5px}.ordem .pj{flex:none;width:74px;border-radius:15px}.ordem .pj b{font-size:13px}
+.votos{display:grid;gap:9px}.votos div{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;background:var(--creme);color:var(--tinta);border-radius:16px;padding:5px 14px 5px 5px;font-weight:900}.votos canvas{width:52px;height:52px;border-radius:12px;background:#ffd9c6}.votos .t{font-size:26px}
+.cod{font:400 66px/1 "Lilita One",sans-serif;letter-spacing:.12em;margin-right:-.12em;text-align:center}.qr{width:150px;background:#fff;border-radius:14px;padding:8px;margin:auto}.qr svg{display:block;width:100%;height:auto}.sala{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:center;gap:12px}
+.linha{display:flex;gap:10px;align-items:center;justify-content:space-between}ol{margin:0;padding-left:22px;display:grid;gap:8px}
+</style></head><body>
+<div id="app"><div class="palco home"><div class="sobre"><h1 class="sombra">Jogo do Impostor</h1></div></div></div><div id="modal"></div><div id="av" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="palavras.js"></script><script src="personagens.js"></script><script src="cenas.js"></script><script src="jogo.js"></script>
+</body></html>
